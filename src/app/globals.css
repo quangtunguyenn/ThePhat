@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/* Thể Oanh: xanh biển hiệu, vàng chữ nổi, nền trắng và xám nhạt */
+@theme {
+  --color-blue: #1a3fd9;
+  --color-blue-deep: #1230ae;
+  --color-navy: #0b1650;
+  --color-gold: #d4a72c;
+  --color-gold-soft: #f4d57c;
+  --color-ink: #0d1433;
+  --color-soft: #4a5374;
+  --color-mist: #f1f3f9;
+  --color-line: #d5dbea;
+
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-bvp), system-ui, sans-serif;
+
+  --text-poster: clamp(2.7rem, 1.05rem + 6.9vw, 9.2rem);
+  --text-title: clamp(2rem, 1.45rem + 2.3vw, 3.9rem);
+  --text-head: clamp(1.35rem, 1.15rem + 0.8vw, 1.95rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.22rem);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Khớp với hằng WIDE trong src/lib/motion.ts */
+@custom-variant wide (@media (min-width: 1024px) and (orientation: landscape));
+
+:root {
+  --nav-h: 4.25rem;
+  --gutter: clamp(1.25rem, 5vw, 6.5rem);
+}
+@media (min-width: 1024px) and (orientation: landscape) {
+  :root {
+    --nav-h: 5.25rem;
+  }
+}
+html {
+  overflow-anchor: none;
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: clip;
+}
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+button,
+label {
+  cursor: pointer;
+}
+
+/* ---------- Chữ ----------
+   Archivo bản rộng, đậm: cùng họ dáng với chữ nổi trên biển hiệu. Giãn dòng 1.16 để dấu tiếng Việt không chạm nhau. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+@utility gutter {
+  padding-inline: var(--gutter);
+}
+.sp {
+  padding: 0.3em 0.05em 0.2em;
+}
+.sp-mask {
+  margin: -0.3em -0.05em -0.2em;
+}
+
+/* ---------- Nút ---------- */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.4rem 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  &:hover {
+    background: var(--color-gold-soft);
+  }
+  & svg {
+    transition: transform 0.4s var(--ease-out-soft);
+  }
+  &:hover svg {
+    transform: translateX(0.25rem);
+  }
+}
+@utility btn-blue {
+  background: var(--color-blue);
+  color: #fff;
+  &:hover {
+    background: var(--color-blue-deep);
+  }
+}
+@utility btn-line {
+  background: transparent;
+  color: inherit;
+  border: 1.5px solid currentColor;
+  &:hover {
+    background: rgb(255 255 255 / 0.14);
+  }
+}
+@utility link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: var(--color-blue);
+  & svg {
+    transition: transform 0.4s var(--ease-out-soft);
+  }
+  &:hover svg {
+    transform: translateX(0.3rem);
+  }
+}
+
+/* ---------- Viên gạch có độ dày ---------- */
+.slab {
+  background: #e5e7ee;
+  box-shadow: 1px 1px 0 #c9cedb, 2px 2px 0 #bcc2d1, 3px 3px 0 #b1b8c9, 4px 4px 0 #a7aec1, 18px 26px 44px rgb(11 22 80 / 0.26);
+}
+
+/* ---------- Hero ----------
+   Mở màn chỉ dùng CSS: ảnh nằm sẵn bên dưới, lớp gạch xanh lật ra từng viên theo đường chéo. */
+.lay-cell {
+  background: var(--color-blue);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.28);
+  animation: lift 0.75s calc(0.35s + var(--d) * 65ms) cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+@keyframes lift {
+  to {
+    transform: perspective(700px) rotateX(-96deg) translateY(-30%);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.hero-line {
+  display: block;
+  overflow: clip;
+  padding-block: 0.16em 0.12em;
+  margin-block: -0.14em -0.12em;
+}
+.hero-line > span {
+  display: flex;
+  align-items: center;
+  animation: up 1.05s var(--at, 0.1s) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes up {
+  from {
+    transform: translateY(115%);
+  }
+}
+.hero-dash {
+  flex: none;
+  height: 0.13em;
+  background: var(--color-gold);
+  transform-origin: 0 50%;
+  animation: dash 0.9s 0.75s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+@keyframes dash {
+  from {
+    transform: scaleX(0);
+  }
+}
+.hero-slab {
+  position: absolute;
+  animation: drop 1.15s var(--at) cubic-bezier(0.2, 1.1, 0.35, 1) both;
+}
+@keyframes drop {
+  from {
+    transform: translateY(-120%) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- Icon tròn danh mục ---------- */
+.cat-ring circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.cat:hover .cat-ring circle:last-child {
+  animation: ring 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.cat:hover .cat-icon path {
+  stroke-dasharray: 1;
+  animation: ring 0.8s cubic-bezier(0.6, 0, 0.2, 1);
+}
+@keyframes ring {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---------- Dải tên hãng ---------- */
+.marquee {
+  animation: slide 46s linear infinite;
+}
+.marquee-box:hover .marquee {
+  animation-play-state: paused;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Mặt bằng 3D ---------- */
+.plan-stage {
+  perspective: 1500px;
+}
+.plan {
+  transform-style: preserve-3d;
+}
+.plan-cell {
+  position: absolute;
+  overflow: clip;
+  backface-visibility: hidden;
+}
+
+/* ---------- Sàn ốp thử trên trang chi tiết ---------- */
+.floor {
+  perspective: 620px;
+  overflow: clip;
+}
+.floor > div {
+  position: absolute;
+  inset: -10% -65% -45%;
+  transform: rotateX(58deg);
+  transform-origin: 50% 0;
+}
+
+/* ---------- Form ---------- */
+@utility field-label {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.field {
+  width: 100%;
+  min-height: 3.125rem;
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid #a9b2cc;
+  border-radius: 0.7rem;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field::placeholder {
+  color: #67708f;
+}
+.field:focus,
+.field:focus-visible {
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 3px rgb(26 63 217 / 0.16);
+}
+.tick {
+  appearance: none;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1.5px solid var(--color-ink);
+  background: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.tick::after {
+  content: "";
+  width: 0.42rem;
+  height: 0.8rem;
+  margin-top: -0.2rem;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.3s var(--ease-out-soft);
+}
+.tick:checked {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+}
+.tick:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+/* Ảnh đèn nền tối: mờ dần ở mép để hoà vào nền thẻ, không lộ khung ảnh */
+.lamp img {
+  mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 9% 88%, transparent);
+  mask-composite: intersect;
+}
+
+/* Tuyến xe trên bản đồ: vẽ dần khi đổi điểm đón */
+.trip {
+  stroke-dasharray: 700;
+  animation: trip 1.4s var(--ease-out-soft) both;
+}
+@keyframes trip {
+  from {
+    stroke-dashoffset: 700;
+  }
+}

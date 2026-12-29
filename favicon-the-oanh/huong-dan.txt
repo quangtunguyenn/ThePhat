@@ -1,0 +1,11 @@
+Chép các file vào thư mục gốc của website, rồi dán đoạn này vào trong thẻ <head>:
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+WordPress, Wix, Haravan, Sapo...: chỉ cần tải lên icon-512.png ở mục Favicon / Biểu tượng trang.
+icon-512-nen-xanh.png: biểu tượng trên nền xanh thương hiệu, hợp làm ảnh đại diện Facebook, Zalo.
+favicon.svg: file vector để phóng to hoặc chỉnh sửa.
